@@ -1,16 +1,12 @@
-import { FcSearch, FcList, FcConferenceCall, FcBriefcase } from "react-icons/fc";
-
-const FILTERS = [
-  { value: "all", label: "All", Icon: FcList },
-  { value: "general", label: "General", Icon: FcConferenceCall },
-  { value: "business", label: "Business", Icon: FcBriefcase },
-];
+import { FcSearch } from "react-icons/fc";
 
 export default function SearchBar({
   searchQuery,
   onSearchChange,
   categoryFilter,
   onCategoryChange,
+  filters,
+  placeholder,
 }) {
   return (
     <div className="search-bar">
@@ -19,7 +15,7 @@ export default function SearchBar({
         <input
           type="text"
           className="search-bar__input"
-          placeholder="Search verbs, meanings, or examples..."
+          placeholder={placeholder || "Search..."}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
         />
@@ -34,7 +30,7 @@ export default function SearchBar({
         )}
       </div>
       <div className="search-bar__filters">
-        {FILTERS.map(({ value, label, Icon }) => (
+        {filters.map(({ value, label, Icon }) => (
           <button
             key={value}
             className={`search-bar__filter ${
@@ -42,7 +38,7 @@ export default function SearchBar({
             }`}
             onClick={() => onCategoryChange(value)}
           >
-            <Icon size={16} />
+            {Icon && <Icon size={16} />}
             {label}
           </button>
         ))}
